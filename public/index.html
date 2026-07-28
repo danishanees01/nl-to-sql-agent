@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NL-to-SQL Agent — Ask a Database in Plain English</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>NL-to-SQL Agent</h1>
+      <p class="subtitle">Ask a question in plain English. The agent writes and runs the SQL.</p>
+    </header>
+
+    <div class="card">
+      <details class="schema-details">
+        <summary>Sample database schema</summary>
+        <pre id="schemaText">departments(id, name, location)
+employees(id, name, department_id, title, salary, hire_date)
+projects(id, name, department_id, status, budget, start_date)
+employee_projects(employee_id, project_id, role)</pre>
+      </details>
+
+      <div class="samples">
+        <span class="samples-label">Try a sample:</span>
+        <button type="button" class="sample-btn" data-sample="Who are the top 3 highest paid employees?">Top paid employees</button>
+        <button type="button" class="sample-btn" data-sample="How many active projects does each department have?">Active projects by department</button>
+        <button type="button" class="sample-btn" data-sample="List everyone hired after 2022, ordered by hire date">Recent hires</button>
+        <button type="button" class="sample-btn" data-sample="What is the total budget of all completed projects?">Completed project budget</button>
+      </div>
+
+      <form id="queryForm">
+        <label for="question">Your question *</label>
+        <textarea id="question" rows="3" placeholder="e.g. Who is working on the most projects?" required></textarea>
+        <button type="submit" id="queryBtn">Ask</button>
+      </form>
+    </div>
+
+    <div id="result" class="result hidden">
+      <div class="result-block">
+        <h3>Generated SQL</h3>
+        <pre id="sqlOutput" class="sql-box"></pre>
+      </div>
+      <div class="result-block">
+        <h3>Explanation</h3>
+        <p id="explanationOutput"></p>
+      </div>
+      <div class="result-block">
+        <h3>Results</h3>
+        <div id="tableWrap" class="table-wrap"></div>
+      </div>
+    </div>
+
+    <div id="errorBox" class="error hidden"></div>
+
+    <footer>
+      <p>Built by Danish Anees · Claude API demo</p>
+    </footer>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
